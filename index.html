@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | Y E N O R A Creative Studio</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('yenora-theme')||'dark')}catch(e){}</script>
+</head>
+<body>
+<div id="preloader"><img src="img/logo-wordmark.png" alt="Yenora" class="loader-logo"><div class="loader-spinner"></div></div>
+
+<header>
+  <a href="index.html" class="logo-link"><img src="img/logo-wordmark.png" alt="Yenora" class="logo-img"></a>
+  <nav><ul><li><a href="index.html">Home</a></li><li><a href="B.html">Portfolio</a></li><li><a href="C.html">Services</a></li><li><a href="D.html">Contact</a></li></ul></nav>
+  <div class="head-actions">
+    <span class="user-chip" id="userChip"></span>
+    <button class="btn ghost sm" id="loginBtn" onclick="openAuth('login')">Login</button>
+    <button class="btn sm" id="signupBtn" onclick="openAuth('signup')">Sign Up</button>
+    <button class="btn ghost sm" id="logoutBtn" style="display:none" onclick="logout()">Logout</button>
+    <button class="icon-btn theme-btn" onclick="toggleTheme()" aria-label="Toggle dark / light mode"></button>
+    <button class="icon-btn menu-toggle" onclick="toggleSideMenu()" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleSideMenu()"></div>
+<aside class="side-menu" id="sideMenu">
+  <h3>YENORA MENU <button onclick="toggleSideMenu()" aria-label="Close">&times;</button></h3>
+  <a href="index.html">Home</a><a href="B.html">Portfolio</a><a href="C.html">Services</a><a href="D.html">Contact</a>
+</aside>
+
+<a href="https://wa.me/94782824868" target="_blank" rel="noopener" class="floating-whatsapp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<section class="hero" id="home">
+  <h1 class="reveal">Capture Your Moment Beautifully</h1>
+  <p class="reveal">Professional Photography Services by Y E N O R A</p>
+  <a href="D.html" class="btn reveal">Book a Session</a>
+  <a href="#about" class="scroll-down" title="Scroll down"><i class="fas fa-chevron-down"></i><i class="fas fa-chevron-down"></i></a>
+</section>
+<section class="about" id="about">
+  <h2 class="section-title">About Us &amp; Team</h2>
+  <p class="lead">Yenora Creative Studio is dedicated to capturing your most cherished memories with artistic excellence and professional precision. Meet the creative minds behind our lens.</p>
+  <div class="team-grid">
+    <div class="glossy team-card reveal"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Inuja Mendis"><h3>Inuja Mendis</h3><div class="team-role">Lead Photographer &amp; Founder</div><p>Passionate about visual storytelling, framing cinematic moments, and managing overall creative direction.</p></div>
+    <div class="glossy team-card reveal"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Chamod Maduranga"><h3>Chamod Maduranga</h3><div class="team-role">Cinematographer &amp; Editor</div><p>Expert in high-end video production, drone operations, and advanced post-processing color grading.</p></div>
+    <div class="glossy team-card reveal"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80" alt="Sanduni Perera"><h3>Sanduni Perera</h3><div class="team-role">Studio Manager &amp; Stylist</div><p>Coordinates client bookings, conceptualizes shoot aesthetics, and manages customer relations smoothly.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="social-icons">
+    <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://tiktok.com" target="_blank" rel="noopener" title="TikTok"><i class="fab fa-tiktok"></i></a>
+  </div>
+  <p>&copy; 2026 Yenora Photography. All rights reserved.</p>
+</footer>
+<script src="js/main.js"></script>
+
+</body>
+</html>
