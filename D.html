@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Y E N O R A Creative Studio</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('yenora-theme')||'dark')}catch(e){}</script>
+</head>
+<body>
+<div id="preloader"><img src="img/logo-wordmark.png" alt="Yenora" class="loader-logo"><div class="loader-spinner"></div></div>
+
+<header>
+  <a href="A.html" class="logo-link"><img src="img/logo-wordmark.png" alt="Yenora" class="logo-img"></a>
+  <nav><ul><li><a href="A.html">Home</a></li><li><a href="B.html">Portfolio</a></li><li><a href="C.html">Services</a></li><li><a href="D.html">Contact</a></li></ul></nav>
+  <div class="head-actions">
+    <span class="user-chip" id="userChip"></span>
+    <button class="btn ghost sm" id="loginBtn" onclick="openAuth('login')">Login</button>
+    <button class="btn sm" id="signupBtn" onclick="openAuth('signup')">Sign Up</button>
+    <button class="btn ghost sm" id="logoutBtn" style="display:none" onclick="logout()">Logout</button>
+    <button class="icon-btn theme-btn" onclick="toggleTheme()" aria-label="Toggle dark / light mode"></button>
+    <button class="icon-btn menu-toggle" onclick="toggleSideMenu()" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleSideMenu()"></div>
+<aside class="side-menu" id="sideMenu">
+  <h3>YENORA MENU <button onclick="toggleSideMenu()" aria-label="Close">&times;</button></h3>
+  <a href="A.html">Home</a><a href="B.html">Portfolio</a><a href="C.html">Services</a><a href="D.html">Contact</a>
+</aside>
+
+<a href="https://wa.me/94782824868" target="_blank" rel="noopener" class="floating-whatsapp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<section class="contact" id="contact">
+  <h2 class="section-title">Contact Us</h2>
+  <p class="reveal">Let's create something beautiful together. Reach out for bookings and inquiries.</p>
+  <p class="reveal">Email: <strong>yenoraflix@gmail.com</strong> &nbsp;|&nbsp; Phone: <strong>+94 78 282 4868</strong></p>
+  <a href="https://forms.gle/c2vTiMy3Dx5eQF8N7" target="_blank" rel="noopener" class="btn reveal">Book a Session</a>
+</section>
+
+<footer>
+  <div class="social-icons">
+    <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://tiktok.com" target="_blank" rel="noopener" title="TikTok"><i class="fab fa-tiktok"></i></a>
+  </div>
+  <p>&copy; 2026 Yenora Photography. All rights reserved.</p>
+</footer>
+<script src="js/main.js"></script>
+
+</body>
+</html>

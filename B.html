@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Y E N O R A Creative Studio</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('yenora-theme')||'dark')}catch(e){}</script>
+</head>
+<body>
+<div id="preloader"><img src="img/logo-wordmark.png" alt="Yenora" class="loader-logo"><div class="loader-spinner"></div></div>
+
+<header>
+  <a href="A.html" class="logo-link"><img src="img/logo-wordmark.png" alt="Yenora" class="logo-img"></a>
+  <nav><ul><li><a href="A.html">Home</a></li><li><a href="B.html">Portfolio</a></li><li><a href="C.html">Services</a></li><li><a href="D.html">Contact</a></li></ul></nav>
+  <div class="head-actions">
+    <span class="user-chip" id="userChip"></span>
+    <button class="btn ghost sm" id="loginBtn" onclick="openAuth('login')">Login</button>
+    <button class="btn sm" id="signupBtn" onclick="openAuth('signup')">Sign Up</button>
+    <button class="btn ghost sm" id="logoutBtn" style="display:none" onclick="logout()">Logout</button>
+    <button class="icon-btn theme-btn" onclick="toggleTheme()" aria-label="Toggle dark / light mode"></button>
+    <button class="icon-btn menu-toggle" onclick="toggleSideMenu()" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleSideMenu()"></div>
+<aside class="side-menu" id="sideMenu">
+  <h3>YENORA MENU <button onclick="toggleSideMenu()" aria-label="Close">&times;</button></h3>
+  <a href="A.html">Home</a><a href="B.html">Portfolio</a><a href="C.html">Services</a><a href="D.html">Contact</a>
+</aside>
+
+<a href="https://wa.me/94782824868" target="_blank" rel="noopener" class="floating-whatsapp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<section id="portfolio">
+  <h2 class="section-title">Portfolio</h2>
+  <div class="gallery-grid"><div class="glossy gallery-item reveal" onclick="openPhoto(0)"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Wedding Photography" loading="lazy"><span>Wedding Photography</span></div><div class="glossy gallery-item reveal" onclick="openPhoto(1)"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Portrait Photography" loading="lazy"><span>Portrait Photography</span></div><div class="glossy gallery-item reveal" onclick="openPhoto(2)"><img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80" alt="Event Coverage" loading="lazy"><span>Event Coverage</span></div><div class="glossy gallery-item reveal" onclick="openPhoto(3)"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Nature & Travel" loading="lazy"><span>Nature & Travel</span></div><div class="glossy gallery-item reveal" onclick="openPhoto(4)"><img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80" alt="Cinematic Moments" loading="lazy"><span>Cinematic Moments</span></div><div class="glossy gallery-item reveal" onclick="openPhoto(5)"><img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" alt="Special Events" loading="lazy"><span>Special Events</span></div></div>
+</section>
+<div id="lightbox" class="modal" onclick="closeModal('lightbox')">
+  <button class="modal-close" onclick="closeModal('lightbox')" aria-label="Close">&times;</button>
+  <div class="modal-box" onclick="event.stopPropagation()"><img id="lbImg" src="" alt=""><div class="modal-body"><h3 id="lbTitle"></h3><p id="lbDesc"></p><div class="thumbs" id="lbThumbs"></div></div></div>
+</div>
+
+<footer>
+  <div class="social-icons">
+    <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://tiktok.com" target="_blank" rel="noopener" title="TikTok"><i class="fab fa-tiktok"></i></a>
+  </div>
+  <p>&copy; 2026 Yenora Photography. All rights reserved.</p>
+</footer>
+<script src="js/main.js"></script>
+<script>
+const PHOTOS=[{"img": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80", "title": "Wedding Photography", "desc": "Capturing the magical moments and timeless emotions of your special day with elegant framing.", "extra": ["https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80", "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80"]}, {"img": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80", "title": "Portrait Photography", "desc": "Personalized creative portrait sessions designed to capture natural expressions and true personality.", "extra": ["https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80", "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80"]}, {"img": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80", "title": "Event Coverage", "desc": "Professional and dynamic coverage for corporate functions, birthdays, and social gatherings.", "extra": ["https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80", "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80"]}, {"img": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80", "title": "Nature & Travel", "desc": "Breathtaking landscape and travel captures showcasing scenic beauty and outdoor adventures.", "extra": ["https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=80", "https://images.unsplash.com/photo-1426604966848-d7adac902bff?auto=format&fit=crop&w=600&q=80"]}, {"img": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80", "title": "Cinematic Moments", "desc": "Artistic shots capturing candid emotions and cinematic lighting environments.", "extra": ["https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80", "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80"]}, {"img": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80", "title": "Special Events", "desc": "High-quality memory preservation for milestones, celebrations, and exclusive gatherings.", "extra": ["https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=600&q=80", "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=600&q=80"]}];
+function openPhoto(n){const p=PHOTOS[n];$('#lbImg').src=p.img;$('#lbTitle').textContent=p.title;$('#lbDesc').textContent=p.desc;
+const t=$('#lbThumbs');t.innerHTML='';[p.img,...p.extra].forEach(s=>{const i=document.createElement('img');i.src=s;i.alt='';i.onclick=()=>$('#lbImg').src=s;t.appendChild(i)});openModal('lightbox')}
+</script>
+</body>
+</html>
