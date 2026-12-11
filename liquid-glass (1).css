@@ -1,0 +1,150 @@
+/* =========================================================
+   Yenora - iOS 26 style "Liquid Glass"  (liquid-glass.css)
+   Add as the LAST stylesheet, just before </head>:
+   <link rel="stylesheet" href="liquid-glass.css">
+   Works in Safari, Chrome, Edge, Firefox. Dark + light theme.
+   ========================================================= */
+:root{
+  --lg-blur:26px; --lg-sat:190%;
+  --lg-fill:rgba(255,255,255,.10);          /* glass tint */
+  --lg-fill-strong:rgba(255,255,255,.16);
+  --lg-rim:rgba(255,255,255,.55);           /* bright specular edge */
+  --lg-rim-dim:rgba(255,255,255,.10);
+  --lg-shade:rgba(0,0,0,.28);
+  --lg-ease:cubic-bezier(.32,1.4,.5,1);     /* springy, like iOS */
+}
+:root[data-theme=light]{
+  --lg-fill:rgba(255,255,255,.42); --lg-fill-strong:rgba(255,255,255,.6);
+  --lg-rim:rgba(255,255,255,.95); --lg-rim-dim:rgba(255,255,255,.35); --lg-shade:rgba(40,40,60,.16);
+}
+
+/* ---------- Glass surfaces ---------- */
+html body header,
+html body .glossy,
+html body .modal-box,
+html body .ai-panel,
+html body .side-menu,
+html body .bell-pop,
+html body .admin-menu,
+html body .auth-box{
+  isolation:isolate;
+  background:
+    linear-gradient(135deg,var(--lg-fill-strong) 0%,var(--lg-fill) 45%,rgba(255,255,255,.04) 100%)!important;
+  -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.06);
+          backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.06);
+  border:0!important;
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim),                 /* top specular rim   */
+    inset 1px 0 0 var(--lg-rim-dim),             /* left rim           */
+    inset 0 -1px 0 rgba(255,255,255,.06),
+    inset -1px 0 0 rgba(255,255,255,.04),
+    inset 0 18px 28px -18px rgba(255,255,255,.35), /* light pooling on top */
+    inset 0 -22px 30px -22px rgba(0,0,0,.35),      /* depth at the bottom  */
+    0 18px 48px -12px var(--lg-shade),
+    0 2px 6px rgba(0,0,0,.12)!important;
+}
+html body .glossy,html body .modal-box,html body .auth-box{position:relative}
+/* header is a floating glass capsule like the iOS tab bar */
+html body header{margin:10px 2.5%;width:95%;border-radius:999px;padding:8px 22px;top:0}
+/* soft moving highlight that follows the pointer / finger */
+html body .glossy::before,
+html body .modal-box::before,
+html body header::before{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:0;
+  background:radial-gradient(240px circle at var(--mx,25%) var(--my,0%),rgba(255,255,255,.34),transparent 62%)!important;
+  opacity:.9; transition:opacity .3s;
+}
+/* gentle liquid sheen drifting across the glass */
+html body .glossy::after,
+html body .modal-box::after{
+  content:""; position:absolute; inset:-40%; border-radius:inherit; pointer-events:none; z-index:0; opacity:.22; mix-blend-mode:soft-light;
+  background:conic-gradient(from 210deg at 50% 50%,transparent 0 30%,rgba(255,255,255,.9) 38%,transparent 46% 70%,rgba(160,200,255,.8) 78%,transparent 86%);
+  animation:lgSpin 18s linear infinite;
+}
+@keyframes lgSpin{to{transform:rotate(360deg)}}
+html body .glossy>*,html body .modal-box>*{position:relative;z-index:1}
+html body .glossy{border-radius:28px}
+html body .modal-box{border-radius:32px}
+html body .ai-panel{border-radius:30px}
+html body .glossy:hover{transform:translateY(-4px) scale(1.012);transition:transform .45s var(--lg-ease)}
+
+/* ---------- Buttons: glass capsules ---------- */
+html body .btn,
+html body .btn.ghost,
+html body .btn.white{
+  border:0!important; border-radius:999px; color:var(--text);
+  background:linear-gradient(180deg,var(--lg-fill-strong),var(--lg-fill))!important;
+  -webkit-backdrop-filter:blur(18px) saturate(180%); backdrop-filter:blur(18px) saturate(180%);
+  box-shadow:inset 0 1px 0 var(--lg-rim),inset 0 -10px 16px -10px rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.18),0 8px 22px -6px var(--lg-shade)!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.15);
+  transition:transform .45s var(--lg-ease),box-shadow .3s,background .3s;
+}
+/* main (gold) button keeps its brand tint inside the glass */
+html body .btn:not(.ghost):not(.white){
+  color:#1a1405;
+  background:linear-gradient(180deg,rgba(255,236,160,.92),rgba(212,175,55,.82) 60%,rgba(176,138,28,.85))!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.35);
+}
+html body .btn::before{content:"";position:absolute;inset:0!important;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(130px circle at var(--mx,50%) var(--my,-30%),rgba(255,255,255,.8),transparent 62%)!important;opacity:.45;transition:opacity .25s}
+html body .btn:hover{transform:translateY(-2px) scale(1.04)}
+html body .btn:hover::before{opacity:1}
+html body .btn:active{transform:scale(.94);transition-duration:.12s}   /* squish on press */
+
+/* ---------- Small controls ---------- */
+html body .icon-btn,html body .avatar-btn,html body .chips button,html body .opt-row button,html body .auth-tabs button{
+  border:0!important; border-radius:999px;
+  background:linear-gradient(180deg,var(--lg-fill-strong),var(--lg-fill))!important;
+  -webkit-backdrop-filter:blur(16px) saturate(170%); backdrop-filter:blur(16px) saturate(170%);
+  box-shadow:inset 0 1px 0 var(--lg-rim),inset 0 -6px 10px -6px rgba(255,255,255,.22),0 4px 14px -4px var(--lg-shade);
+  transition:transform .4s var(--lg-ease),box-shadow .3s;
+}
+html body .icon-btn:hover,html body .chips button:hover{transform:scale(1.1)}
+html body .icon-btn:active,html body .opt-row button:active{transform:scale(.9)}
+html body .opt-row button.on,html body .auth-tabs button.on{background:linear-gradient(180deg,rgba(255,236,160,.95),rgba(212,175,55,.85))!important;color:#1a1405}
+
+/* nav items: the active one gets a glass "pill" like iOS tabs */
+html body nav a{border-radius:999px;transition:background .3s,color .3s,transform .4s var(--lg-ease)}
+html body nav a:hover{transform:scale(1.06)}
+html body nav a.active{
+  background:linear-gradient(180deg,var(--lg-fill-strong),var(--lg-fill))!important;
+  box-shadow:inset 0 1px 0 var(--lg-rim),0 4px 12px -4px var(--lg-shade);color:var(--text)
+}
+
+/* ---------- Inputs ---------- */
+html body input:not([type=checkbox]):not([type=file]),html body select,html body textarea{
+  background:rgba(255,255,255,.08)!important; border:0!important; border-radius:16px;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.22),inset 0 -1px 0 rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); transition:box-shadow .25s,transform .3s var(--lg-ease);
+}
+html body input:focus,html body select:focus,html body textarea:focus{
+  outline:none; box-shadow:inset 0 2px 5px rgba(0,0,0,.22),0 0 0 3px rgba(212,175,55,.55),0 0 22px rgba(212,175,55,.35)
+}
+:root[data-theme=light] input:not([type=checkbox]):not([type=file]),:root[data-theme=light] select{background:rgba(255,255,255,.6)!important}
+
+/* ---------- Floating round buttons ---------- */
+html body .floating-whatsapp,html body .ai-fab,html body .admin-star{
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.7),inset 0 -8px 14px -6px rgba(0,0,0,.25),0 12px 28px -6px rgba(0,0,0,.5)!important;
+  transition:transform .45s var(--lg-ease)}
+html body .floating-whatsapp:active,html body .ai-fab:active,html body .admin-star:active{transform:scale(.9)}
+
+/* ---------- Glass scrollbar ---------- */
+*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent}
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.18));
+  border:4px solid transparent; background-clip:padding-box; border-radius:999px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8)
+}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,rgba(255,236,160,.9),rgba(212,175,55,.6));background-clip:padding-box}
+
+/* ---------- Safety nets ---------- */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html body header,html body .glossy,html body .modal-box,html body .ai-panel,html body .side-menu{background:var(--card)!important}
+}
+@media (prefers-reduced-transparency:reduce){
+  html body header,html body .glossy,html body .modal-box,html body .ai-panel,html body .side-menu{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)!important}
+}
+@media (prefers-reduced-motion:reduce){html body .glossy::after,html body .modal-box::after{animation:none}}
+@media (max-width:768px){html body header{margin:8px 3%;width:94%;padding:8px 14px}}
