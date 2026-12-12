@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Y E N O R A Creative Studio</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Yenora"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('yenora-theme')||'dark')}catch(e){}</script>
+</head>
+<body>
+<div id="preloader"><img src="img/logo-wordmark.png" alt="Yenora" class="loader-logo"><div class="loader-spinner"></div></div>
+
+<header>
+  <a href="index.html" class="logo-link"><img src="img/logo-wordmark.png" alt="Yenora" class="logo-img"></a>
+  <nav><ul><li><a href="index.html">Home</a></li><li><a href="B.html">Portfolio</a></li><li><a href="C.html">Services</a></li><li><a href="D.html">Contact</a></li></ul></nav>
+  <div class="head-actions">
+    <button class="btn sm" id="loginBtn" onclick="openAuth('login')">Login</button>
+    <button class="avatar-btn" id="profileBtn" style="display:none" onclick="openAccount()" aria-label="My account"></button>
+    <button class="icon-btn bell-btn" id="bellBtn" style="display:none" onclick="toggleBell()" aria-label="Notifications"><i class="fas fa-bell"></i><b class="bdot" id="bellN" style="display:none"></b></button>
+    <button class="icon-btn theme-btn" onclick="toggleTheme()" aria-label="Toggle dark / light mode"></button>
+    <button class="icon-btn menu-toggle" onclick="toggleSideMenu()" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleSideMenu()"></div>
+<aside class="side-menu" id="sideMenu">
+  <h3>YENORA MENU <button onclick="toggleSideMenu()" aria-label="Close">&times;</button></h3>
+  <a href="index.html">Home</a><a href="B.html">Portfolio</a><a href="C.html">Services</a><a href="D.html">Contact</a>
+</aside>
+
+<a href="https://wa.me/94782824868" target="_blank" rel="noopener" class="floating-whatsapp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<section id="portfolio">
+  <h2 class="section-title">Portfolio</h2>
+  <div id="pfAdmin" style="display:none;margin-bottom:22px"><button class="btn" onclick="openAdmin('portfolio')"><i class="fas fa-pen"></i> Manage portfolio (admin)</button></div>
+  <div class="gallery-grid" id="grid"></div>
+</section>
+<div id="lightbox" class="modal" onclick="closeModal('lightbox')">
+  <button class="modal-close" onclick="closeModal('lightbox')" aria-label="Close">&times;</button>
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="lb-stage loading"><div class="lb-load"><i class="spin big"></i><span>Loading photo…</span></div><img id="lbImg" src="" alt="">
+      <button class="lb-nav prev" onclick="stepPhoto(-1)" aria-label="Previous">&#8249;</button><button class="lb-nav next" onclick="stepPhoto(1)" aria-label="Next">&#8250;</button><span class="lb-count" id="lbCount"></span></div>
+    <div class="modal-body"><h3 id="lbTitle"></h3><p id="lbDesc"></p>
+      <div class="lb-social"><button id="lbLike" onclick="likePhoto()"><i id="lbHeart" class="far fa-heart"></i> <span id="lbLikeN">0</span></button><button onclick="toggleComments()"><i class="far fa-comment"></i> <span id="lbComN">0</span></button><button onclick="sharePhoto()"><i class="fas fa-share-nodes"></i> Share</button><button onclick="downloadPhoto()"><i class="fas fa-download"></i> Download</button></div>
+      <div id="lbComments" class="lb-comments" style="display:none"><div id="lbComList"></div><div id="lbReply" class="reply-chip" style="display:none">Replying to <b id="lbReplyName"></b> <button type="button" onclick="cancelReply()" aria-label="Cancel reply">&times;</button></div><form onsubmit="sendComment(event)"><input id="lbComIn" maxlength="500" placeholder="Write a comment…" autocomplete="off"><button class="btn sm" id="lbComBtn">Post</button></form><p class="auth-note" id="lbComNote"></p></div>
+      <div class="thumbs" id="lbThumbs"></div></div>
+  </div>
+</div>
+<footer>
+  <div class="social-icons">
+    <a href="https://www.facebook.com/THEYENORA?mibextid=wwXIfr&mibextid=wwXIfr" target="_blank" rel="noopener" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/yenora_flix?avpt=dW43ZXI3bjYxczZ1&utm_source=qr" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@yenoraflix?_r=1&_t=ZS-9C4yT3rhLK3" target="_blank" rel="noopener" title="TikTok"><i class="fab fa-tiktok"></i></a>
+  </div>
+  <p>&copy; 2026 Yenora Photography. All rights reserved.</p>
+</footer>
+<script src="js/main.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/docs.js"></script>
+<script src="js/team.js"></script>
+<script src="js/portfolio.js"></script>
+<script src="js/services.js"></script>
+<script>
+let ALBUMS = [], items = [], idx = 0, curAlbum = null, _seq = 0, _likes = [], _coms = [];
+const grid = $('#grid');
+function drawGrid(){
+  if (!ALBUMS.length){ grid.innerHTML = '<p class="lead" style="grid-column:1/-1;margin:0">Our portfolio is coming soon.</p>'; return; }
+  grid.innerHTML = ''; ALBUMS.forEach((p, n) => { const d = document.createElement('div'); d.className = 'glossy gallery-item reveal show skel'; d.onclick = () => openAlbum(n);
+    d.innerHTML = `<img src="${esc(p.cover || '')}" alt="${esc(p.title)}" loading="lazy" onload="this.parentNode.classList.remove('skel')" onerror="this.parentNode.classList.remove('skel')"><span>${esc(p.title)}</span>`; grid.appendChild(d); });
+}
+grid.innerHTML = '<div class="glossy gallery-item skel"></div><div class="glossy gallery-item skel"></div><div class="glossy gallery-item skel"></div>';
+loadAlbums().then(l => { ALBUMS = l; drawGrid(); const q = new URLSearchParams(location.search); if (q.get('a')){ const i = ALBUMS.findIndex(x => x.id === q.get('a')); if (i >= 0) openAlbum(i, q.get('p')); } });
+async function openAlbum(n, photoId){
+  curAlbum = ALBUMS[n]; items = []; $('#lbTitle').textContent = curAlbum.title; $('#lbDesc').textContent = curAlbum.desc || ''; $('#lbThumbs').innerHTML = ''; $('#lbImg').removeAttribute('src');
+  document.querySelector('.lb-stage').classList.add('loading'); openModal('lightbox');
+  try { items = await Store.listSub('portfolio', curAlbum.id, 'photos'); } catch(e) { items = []; }
+  if (!items.length){ closeModal('lightbox'); toast('This album has no photos yet', 'info'); return; }
+  const t = $('#lbThumbs'); items.forEach((x, k) => { const i = document.createElement('img'); i.src = x.thumb || x.src; i.alt = ''; i.loading = 'lazy'; i.onclick = () => showPhoto(k); t.appendChild(i); });
+  document.querySelectorAll('.lb-nav,.lb-count').forEach(e => e.style.display = items.length > 1 ? '' : 'none');
+  const start = photoId ? Math.max(0, items.findIndex(x => x.id === photoId)) : 0; showPhoto(start);
+}
+function showPhoto(i){
+  idx = (i + items.length) % items.length; const img = $('#lbImg'), st = document.querySelector('.lb-stage'); st.classList.add('loading');
+  img.onload = img.onerror = () => st.classList.remove('loading'); img.src = items[idx].src; $('#lbCount').textContent = (idx + 1) + ' / ' + items.length;
+  document.querySelectorAll('#lbThumbs img').forEach((t, k) => t.classList.toggle('on', k === idx)); const on = $('#lbThumbs img.on'); if (on) on.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  loadSocial();
+}
+function stepPhoto(d){ showPhoto(idx + d); }
+const socialPath = k => `portfolio/${curAlbum.id}/photos/${items[idx].id}/${k}`;
+async function loadSocial(){
+  const my = ++_seq; _likes = []; _coms = []; cancelReply(); paintSocial();
+  try { const [l, c] = await Promise.all([Store.pList(socialPath('likes')), Store.pList(socialPath('comments'))]); if (my !== _seq) return; _likes = l; _coms = c; paintSocial(); } catch(e) {}
+}
+let replyTo = null, _press = null;
+function paintSocial(){
+  const mine = me && _likes.some(x => x.id === me.uid); $('#lbLikeN').textContent = _likes.length; $('#lbComN').textContent = _coms.length;
+  $('#lbLike').classList.toggle('on', !!mine); $('#lbHeart').className = (mine ? 'fas' : 'far') + ' fa-heart';
+  const byId = {}; _coms.forEach(c => byId[c.id] = c);
+  const tops = _coms.filter(c => !c.parent || !byId[c.parent]), kids = p => _coms.filter(c => c.parent === p);
+  const row = (c, reply) => { const own = !!(me && (me.admin || me.uid === c.uid)); return `<div class="cmt${reply ? ' reply' : ''}${own ? ' own' : ''}" data-id="${c.id}" data-own="${own ? 1 : 0}"><b>${esc(c.name)}</b> <small>${ago(c.created)}</small><p>${esc(c.text)}</p><button class="rp" onclick="replyToComment('${c.id}')">Reply</button></div>`; };
+  $('#lbComList').innerHTML = _coms.length ? tops.map(c => row(c, false) + kids(c.id).map(k => row(k, true)).join('')).join('') : '<p class="auth-note">No comments yet.</p>';
+  $('#lbComNote').textContent = me ? (_coms.some(c => me.admin || me.uid === c.uid) ? 'Tip: press and hold your comment to delete it.' : '') : 'Log in with your account to like, comment, reply and share.';
+}
+async function likePhoto(){
+  if (!needAccount()) return; const path = socialPath('likes'), mine = _likes.some(x => x.id === me.uid), my = _seq;
+  try {
+    if (mine){ await Store.pDel(path, me.uid); _likes = _likes.filter(x => x.id !== me.uid); } else { await Store.pSet(path, me.uid, {uid: me.uid}); if (!_likes.some(x => x.id === me.uid)) _likes.push({id: me.uid, uid: me.uid}); }
+    paintSocial(); toast(mine ? 'Like removed' : 'Liked');
+    const fresh = await Store.pList(path); if (my === _seq){ _likes = fresh; paintSocial(); }   // confirm with the server count
+  } catch(e) { toast('Could not update like (' + (e.code || e.message) + ')', 'err'); }
+}
+function toggleComments(){ const c = $('#lbComments'); c.style.display = c.style.display === 'none' ? '' : 'none'; }
+function replyToComment(id){
+  if (!needAccount()) return; const c = _coms.find(x => x.id === id); if (!c) return; replyTo = c.parent || c.id;
+  $('#lbReplyName').textContent = c.name; $('#lbReply').style.display = ''; $('#lbComIn').placeholder = 'Write a reply…'; $('#lbComIn').focus();
+}
+function cancelReply(){ replyTo = null; $('#lbReply').style.display = 'none'; $('#lbComIn').placeholder = 'Write a comment…'; }
+async function sendComment(e){
+  e.preventDefault(); if (!needAccount()) return; const t = $('#lbComIn').value.trim(); if (!t) return;
+  const o = {uid: me.uid, name: me.name, text: t}; if (replyTo) o.parent = replyTo;
+  try { const id = await Store.pAdd(socialPath('comments'), o); _coms.push({...o, id, created: Date.now()}); $('#lbComIn').value = ''; const wasReply = !!replyTo; cancelReply(); paintSocial(); toast(wasReply ? 'Reply posted' : 'Comment posted'); } catch(x) { toast('Could not post (' + (x.code || x.message) + ')', 'err'); }
+}
+function askDeleteComment(id){ dialog('Delete this comment?', 'This cannot be undone.', [{label: 'Cancel'}, {label: 'Delete', primary: true, fn: () => doDeleteComment(id)}], 'fa-trash'); }
+async function doDeleteComment(id){ try { await Store.pDel(socialPath('comments'), id); _coms = _coms.filter(c => c.id !== id); paintSocial(); toast('Comment deleted'); } catch(e) { toast('Could not delete (' + (e.code || e.message) + ')', 'err'); } }
+/* press and hold your own comment to delete it */
+(function(){
+  const cl = $('#lbComList'); let sx = 0, sy = 0;
+  const stop = () => { clearTimeout(_press); const p = cl.querySelector('.pressing'); if (p) p.classList.remove('pressing'); };
+  cl.addEventListener('pointerdown', e => { const c = e.target.closest('.cmt'); if (!c || c.dataset.own !== '1' || e.target.closest('.rp')) return; sx = e.clientX; sy = e.clientY; c.classList.add('pressing');
+    _press = setTimeout(() => { c.classList.remove('pressing'); if (navigator.vibrate) navigator.vibrate(30); askDeleteComment(c.dataset.id); }, 650); });
+  cl.addEventListener('pointermove', e => { if (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10) stop(); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => cl.addEventListener(t, stop));
+  cl.addEventListener('contextmenu', e => { const c = e.target.closest('.cmt'); if (c && c.dataset.own === '1') e.preventDefault(); });
+})();
+async function sharePhoto(){
+  if (!needAccount()) return; const url = location.href.split(/[?#]/)[0] + '?a=' + curAlbum.id + '&p=' + items[idx].id;
+  try { if (navigator.share) await navigator.share({title: curAlbum.title + ' – Yenora', text: 'Photo by Yenora Creative Studio', url}); else { await navigator.clipboard.writeText(url); toast('Link copied'); } } catch(e) { if (e.name !== 'AbortError') toast('Could not share', 'err'); }
+}
+function downloadPhoto(){ const a = document.createElement('a'); a.href = items[idx].src; a.download = 'yenora-' + slug(curAlbum.title) + '-' + (idx + 1) + '.jpg'; document.body.appendChild(a); a.click(); a.remove(); }
+document.addEventListener('keydown', e => { if ($('#lightbox').style.display === 'flex' && !/INPUT|TEXTAREA/.test(e.target.tagName)){ if (e.key === 'ArrowRight') stepPhoto(1); if (e.key === 'ArrowLeft') stepPhoto(-1); } });
+let tx = 0; const stg = document.querySelector('.lb-stage');
+stg.addEventListener('touchstart', e => tx = e.changedTouches[0].clientX, {passive: true});
+stg.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) stepPhoto(dx < 0 ? 1 : -1); });
+</script>
+</body>
+</html>

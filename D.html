@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Y E N O R A Creative Studio</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Yenora"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('yenora-theme')||'dark')}catch(e){}</script>
+</head>
+<body>
+<div id="preloader"><img src="img/logo-wordmark.png" alt="Yenora" class="loader-logo"><div class="loader-spinner"></div></div>
+
+<header>
+  <a href="index.html" class="logo-link"><img src="img/logo-wordmark.png" alt="Yenora" class="logo-img"></a>
+  <nav><ul><li><a href="index.html">Home</a></li><li><a href="B.html">Portfolio</a></li><li><a href="C.html">Services</a></li><li><a href="D.html">Contact</a></li></ul></nav>
+  <div class="head-actions">
+    <button class="btn sm" id="loginBtn" onclick="openAuth('login')">Login</button>
+    <button class="avatar-btn" id="profileBtn" style="display:none" onclick="openAccount()" aria-label="My account"></button>
+    <button class="icon-btn bell-btn" id="bellBtn" style="display:none" onclick="toggleBell()" aria-label="Notifications"><i class="fas fa-bell"></i><b class="bdot" id="bellN" style="display:none"></b></button>
+    <button class="icon-btn theme-btn" onclick="toggleTheme()" aria-label="Toggle dark / light mode"></button>
+    <button class="icon-btn menu-toggle" onclick="toggleSideMenu()" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleSideMenu()"></div>
+<aside class="side-menu" id="sideMenu">
+  <h3>YENORA MENU <button onclick="toggleSideMenu()" aria-label="Close">&times;</button></h3>
+  <a href="index.html">Home</a><a href="B.html">Portfolio</a><a href="C.html">Services</a><a href="D.html">Contact</a>
+</aside>
+
+<a href="https://wa.me/94782824868" target="_blank" rel="noopener" class="floating-whatsapp" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<section class="contact" id="contact">
+  <h2 class="section-title">Contact Us</h2>
+  <p class="reveal">Let's create something beautiful together. Reach out for bookings and inquiries.</p>
+  <p class="reveal">Email: <strong>yenoraflix@gmail.com</strong> &nbsp;|&nbsp; Phone: <strong>+94 78 282 4868</strong></p>
+  <a href="https://forms.gle/c2vTiMy3Dx5eQF8N7" target="_blank" rel="noopener" class="btn reveal">Book a Session</a>
+  <div class="map-card glossy reveal" id="mapCard"></div>
+</section>
+
+<footer>
+  <div class="social-icons">
+    <a href="https://www.facebook.com/THEYENORA?mibextid=wwXIfr&mibextid=wwXIfr" target="_blank" rel="noopener" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/yenora_flix?avpt=dW43ZXI3bjYxczZ1&utm_source=qr" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@yenoraflix?_r=1&_t=ZS-9C4yT3rhLK3" target="_blank" rel="noopener" title="TikTok"><i class="fab fa-tiktok"></i></a>
+  </div>
+  <p>&copy; 2026 Yenora Photography. All rights reserved.</p>
+</footer>
+<script src="js/main.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/docs.js"></script>
+<script src="js/team.js"></script>
+<script src="js/portfolio.js"></script>
+<script src="js/services.js"></script>
+
+<script>
+(function(){
+  const c = $('#mapCard'), src = YENORA.mapEmbed || (YENORA.mapQuery ? 'https://maps.google.com/maps?q=' + encodeURIComponent(YENORA.mapQuery) + '&output=embed' : '');
+  c.innerHTML = (src ? `<iframe src="${esc(src)}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Yenora location"></iframe>` : '<div class="map-ph"><i class="fas fa-location-dot"></i><b>Find us on Google Maps</b></div>')
+    + `<div class="map-btns"><a class="btn" href="${esc(YENORA.mapLink)}" target="_blank" rel="noopener"><i class="fas fa-location-arrow"></i> Open in Google Maps</a></div>`;
+})();
+</script>
+</body>
+</html>
