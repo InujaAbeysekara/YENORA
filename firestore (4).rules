@@ -1,0 +1,93 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // ---- helpers ----
+    function verified() { return request.auth != null && request.auth.token.email_verified == true; }
+    // OWNER: change / add emails inside the [ ] (lowercase, comma separated). Must match adminEmails in the website code.
+    function isOwner() { return verified() && request.auth.token.email in ['yenoraflix@gmail.com']; }
+    // ADMIN: the owner + anyone the owner added in Admin > Admins (or "Make admin" on a team member)
+    function isAdmin() { return isOwner() || (verified() && exists(/databases/$(db)/documents/admins/$(request.auth.token.email))); }
+    function isOwnerOf(e) { return verified() && request.auth.token.email == e; }
+
+    match /admins/{email} {
+      allow read: if isOwner() || (verified() && request.auth.token.email == email);
+      allow write: if isOwner();
+    }
+    // Accounts: each person manages their own, admins can see and edit all
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, update: if isAdmin();
+    }
+    match /orders/{orderId} {
+      allow read: if isOwnerOf(resource.data.clientEmail);
+      allow read, write: if isAdmin();
+      match /photos/{photoId} {
+        allow read: if isOwnerOf(get(/databases/$(db)/documents/orders/$(orderId)).data.clientEmail);
+        allow read, write: if isAdmin();
+      }
+    }
+    // Estimates & invoices. Customers can create an ESTIMATE for themselves (Services page) and confirm it (draft -> pending).
+    match /invoices/{id} {
+      allow read: if isAdmin() || isOwnerOf(resource.data.clientEmail);
+      allow create: if isAdmin() || (isOwnerOf(request.resource.data.clientEmail)
+        && request.resource.data.type == 'estimate' && request.resource.data.source == 'site');
+      allow update: if isAdmin() || (isOwnerOf(resource.data.clientEmail) && resource.data.status == 'draft'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'confirmedAt']));
+      allow delete: if isAdmin();
+    }
+    match /settings/{id} { allow read, write: if isAdmin(); }
+
+    // Services shown on the Services page: public to read, admins edit
+    match /services/{id} { allow read: if true; allow write: if isAdmin(); }
+
+    // Team: public to read (name, role, photo, bio). Contact details live in teamPrivate (admins + the member only).
+    match /team/{id} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (verified()
+        && get(/databases/$(db)/documents/teamPrivate/$(id)).data.email == request.auth.token.email
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['photo', 'bio']));
+    }
+    match /teamPrivate/{id} {
+      allow read: if isAdmin() || (verified() && resource.data.email == request.auth.token.email);
+      allow write: if isAdmin();
+    }
+    // Join-the-team applications: anyone can send, only admins can read / approve / delete
+    match /applications/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','phone','email','role','about','link','cvName','cv','created'])
+        && request.resource.data.name is string && request.resource.data.name.size() < 200
+        && request.resource.data.about.size() < 2000;
+      allow read, update, delete: if isAdmin();
+    }
+    // Portfolio: public to read, admins manage. Signed-in (verified) people can like and comment.
+    match /portfolio/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+      match /photos/{pid} {
+        allow read: if true;
+        allow write: if isAdmin();
+        match /likes/{uid} {
+          allow read: if true;
+          allow create, delete: if verified() && request.auth.uid == uid;
+        }
+        match /comments/{cid} {
+          allow read: if true;
+          allow create: if verified() && request.resource.data.uid == request.auth.uid
+            && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'created'])
+            && request.resource.data.text.size() < 500;
+          allow delete: if isAdmin() || (verified() && resource.data.uid == request.auth.uid);
+        }
+      }
+    }
+    // Notifications (bell)
+    match /notifications/{id} {
+      allow read: if (isAdmin() && resource.data.toEmail == 'admins') || isOwnerOf(resource.data.toEmail);
+      allow create: if request.resource.data.keys().hasOnly(['toEmail','title','body','kind','created'])
+        && request.resource.data.title.size() < 200 && request.resource.data.body.size() < 500
+        && (request.auth != null || request.resource.data.kind == 'application');
+      allow delete: if isAdmin();
+    }
+  }
+}
